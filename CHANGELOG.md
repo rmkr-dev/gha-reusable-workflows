@@ -1,5 +1,12 @@
 ## [Unreleased]
 
+### Fixed
+
+- `setup-python-project`: parse `[project.optional-dependencies].dev` with UTF-8 `tomllib` (plus section-bounded fallback) instead of a cross-section regex
+- `release-tag.yml`: match `## [VERSION]` CHANGELOG headings with literal prefix matching instead of regex matching, and deduplicate `notes`/`tag` fallback handling
+- `codeql.yml`: skip `autobuild` when `build-mode` is `none`
+- `docs/references/examples.md`: clarify `@v0.5.2` as the latest patch release
+
 ### Changed
 
 - Pin composite actions used by reusable CI workflows to `@v0.5.2`

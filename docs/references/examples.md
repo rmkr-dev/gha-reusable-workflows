@@ -311,7 +311,7 @@ Details: [concurrency.md](concurrency.md).
 | Ref | When to use |
 | --- | --- |
 | `@main` | Early adoption / dogfooding this repo |
-| `@v0.5.2` | Reproducible pin to the latest minor release |
+| `@v0.5.2` | Reproducible pin to the latest patch release |
 | `@v0.3.0` | Previous minor |
 | `@v1` | Moving major line once a `v1` tag (or `v1` major alias) exists |
 

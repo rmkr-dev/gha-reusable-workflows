@@ -83,9 +83,9 @@ jobs:
           VERSION="${TAG#v}"
           if [ -n "${CHANGELOG_PATH}" ] && [ -f "${CHANGELOG_PATH}" ]; then
             # Extract ## [VERSION] ... up to (but not including) the next ## heading
-            if awk -v ver="${VERSION}" '
+            if awk -v target="## [${VERSION}]" '
               BEGIN { grab=0 }
-              $0 ~ "^## \\[" ver "\\]" { grab=1; print; next }
+              index($0, target) == 1 { grab=1; print; next }
               grab && $0 ~ /^## / { exit }
               grab { print }
             ' "${CHANGELOG_PATH}" > "${NOTES_FILE}" \
@@ -124,10 +124,7 @@ jobs:
                     gh release create "${TAG}" --title "${TAG}" --notes "${TAG}" --verify-tag "${DRAFT_ARGS[@]}" "${PRERELEASE_ARGS[@]}"
                   fi
                   ;;
-                notes)
-                  gh release create "${TAG}" --title "${TAG}" --notes "${TAG}" --verify-tag "${DRAFT_ARGS[@]}" "${PRERELEASE_ARGS[@]}"
-                  ;;
-                tag)
+                notes|tag)
                   gh release create "${TAG}" --title "${TAG}" --notes "${TAG}" --verify-tag "${DRAFT_ARGS[@]}" "${PRERELEASE_ARGS[@]}"
                   ;;
                 *)
