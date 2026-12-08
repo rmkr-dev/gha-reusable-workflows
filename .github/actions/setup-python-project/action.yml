@@ -39,7 +39,33 @@ runs:
         set -euo pipefail
         python -m pip install --upgrade pip
         if [ -f pyproject.toml ]; then
-          if python -c 'import pathlib; d=pathlib.Path("pyproject.toml").read_text(); import re,sys; sys.exit(0 if re.search(r"(?m)^\[project\.optional-dependencies\][\s\S]*?^dev\s*=", d) else 1)'; then
+          if python - <<'PY'
+        import pathlib, re, sys
+        try:
+            import tomllib
+        except ImportError:
+            tomllib = None
+        text = pathlib.Path("pyproject.toml").read_text(encoding="utf-8")
+        if tomllib is not None:
+            data = tomllib.loads(text)
+            has_dev = "dev" in ((data.get("project") or {}).get("optional-dependencies") or {})
+        else:
+            in_opt = False
+            has_dev = False
+            for line in text.splitlines():
+                stripped = line.strip()
+                if not stripped or stripped.startswith("#"):
+                    continue
+                header = re.match(r"^\[([^\]]+)\]", stripped)
+                if header:
+                    in_opt = header.group(1).strip() == "project.optional-dependencies"
+                    continue
+                if in_opt and re.match(r"^dev\s*=", stripped):
+                    has_dev = True
+                    break
+        sys.exit(0 if has_dev else 1)
+        PY
+          then
             pip install -e ".[dev]"
           else
             pip install -e .

@@ -53,6 +53,7 @@ jobs:
           build-mode: ${{ inputs.build-mode }}
 
       - name: Autobuild
+        if: inputs.build-mode != 'none'
         uses: github/codeql-action/autobuild@v4
 
       - name: Perform CodeQL Analysis
